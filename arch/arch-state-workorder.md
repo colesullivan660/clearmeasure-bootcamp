@@ -10,8 +10,12 @@ stateDiagram-v2
     Draft --> Assigned : DraftToAssignedCommand
 
     Assigned --> InProgress : AssignedToInProgressCommand
+    Assigned --> Cancelled : AssignedToCancelledCommand
 
+    InProgress --> Assigned : InProgressToAssignedCommand
     InProgress --> Complete : InProgressToCompleteCommand
+    InProgress --> Cancelled : InProgressToCancelledCommand
 
     Complete --> [*]
+    Cancelled --> [*]
 ```
