@@ -58,7 +58,7 @@ public class WorkOrderSpeechTests : AcceptanceTestBase
     }
 
     [Test, Retry(2)]
-    public async Task ShouldShowSpeakButtonsOnReadOnlyWorkOrder()
+    public async Task ShouldShowSpeakButtonsOnCompletedWorkOrder()
     {
         await LoginAsCurrentUser();
 
@@ -74,7 +74,8 @@ public class WorkOrderSpeechTests : AcceptanceTestBase
         order = await CompleteExistingWorkOrder(order);
         order = await ClickWorkOrderNumberFromSearchPage(order);
 
-        await Expect(Page.GetByTestId(nameof(WorkOrderManage.Elements.ReadOnlyMessage))).ToBeVisibleAsync();
+        // Speak buttons should be visible on a completed work order,
+        // whether the creator sees the Reassign button or another user sees read-only mode.
         await Expect(Page.GetByTestId(nameof(WorkOrderManage.Elements.SpeakTitle))).ToBeVisibleAsync();
         await Expect(Page.GetByTestId(nameof(WorkOrderManage.Elements.SpeakDescription))).ToBeVisibleAsync();
     }
