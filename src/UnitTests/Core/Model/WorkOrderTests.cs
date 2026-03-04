@@ -80,4 +80,39 @@ public class WorkOrderTests
         order.ChangeStatus(WorkOrderStatus.Assigned);
         Assert.That(order.Status, Is.EqualTo(WorkOrderStatus.Assigned));
     }
+
+    [Test]
+    public void CanReassignShouldReturnTrueForDraft()
+    {
+        var order = new WorkOrder { Status = WorkOrderStatus.Draft };
+        Assert.That(order.CanReassign(), Is.True);
+    }
+
+    [Test]
+    public void CanReassignShouldReturnTrueForComplete()
+    {
+        var order = new WorkOrder { Status = WorkOrderStatus.Complete };
+        Assert.That(order.CanReassign(), Is.True);
+    }
+
+    [Test]
+    public void CanReassignShouldReturnFalseForAssigned()
+    {
+        var order = new WorkOrder { Status = WorkOrderStatus.Assigned };
+        Assert.That(order.CanReassign(), Is.False);
+    }
+
+    [Test]
+    public void CanReassignShouldReturnFalseForInProgress()
+    {
+        var order = new WorkOrder { Status = WorkOrderStatus.InProgress };
+        Assert.That(order.CanReassign(), Is.False);
+    }
+
+    [Test]
+    public void CanReassignShouldReturnFalseForCancelled()
+    {
+        var order = new WorkOrder { Status = WorkOrderStatus.Cancelled };
+        Assert.That(order.CanReassign(), Is.False);
+    }
 }
